@@ -10,8 +10,8 @@ final class RotateSecret extends \UdaSDK\PulseAPISDK
     /**
      * Rotate Key (Application)
      */
-    public static function post(\UdaSDK\PostParams\Api\Backoffice\V1\App\RotateSecret $params): string
+    public static function post(?\UdaSDK\Params\Query\Api\Backoffice\V1\App\RotateSecret\Post $query = null): string
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\RotateSecret::class)->post($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\RotateSecret::class)->post($query);
     }
 }

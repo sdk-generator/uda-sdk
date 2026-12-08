@@ -13,8 +13,8 @@ final class Basic extends \UdaSDK\PulseAPISDK
      * KPIs and property data for a cadastral reference, to evaluate whether
      * the asset meets the criteria for preliminary mortgage approval.
      */
-    public static function get(?\UdaSDK\GetParams\Api\Integration\V1\Mortgage\Basic $params = null): \UdaSDK\DTOs\MortgagePreApproval
+    public static function get(?\UdaSDK\Params\Query\Api\Integration\V1\Mortgage\Basic\Get $query = null): \UdaSDK\DTOs\MortgagePreApproval
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V1\Mortgage\Basic::class)->get($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V1\Mortgage\Basic::class)->get($query);
     }
 }

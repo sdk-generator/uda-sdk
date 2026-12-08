@@ -26,7 +26,7 @@ final class ListResource extends \UdaSDK\Client
     public function get(): \UdaSDK\Collections\Api\Backoffice\V1\App\ListResource\Get\AppListResourceCollection
     {
         /** @var \UdaSDK\Collections\Api\Backoffice\V1\App\ListResource\Get\AppListResourceCollection $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }

@@ -20,9 +20,9 @@ use UdaSDK\DTOs\CadastralOutput;
 use UdaSDK\DTOs\ComparableBasic;
 use UdaSDK\DTOs\TokenResponse;
 use UdaSDK\DTOs\ValuationResult;
-use UdaSDK\GetParams\Api\Integration\V2\Cadastral\Reference as ReferenceParams;
-use UdaSDK\GetParams\Api\Integration\V2\Comparables\Search\Basic as ComparablesParams;
-use UdaSDK\GetParams\Api\Integration\V3\Valuation\Simple as ValuationParams;
+use UdaSDK\Params\Query\Api\Integration\V2\Cadastral\Reference\Get as ReferenceParams;
+use UdaSDK\Params\Query\Api\Integration\V2\Comparables\Search\Basic\Get as ComparablesParams;
+use UdaSDK\Params\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationParams;
 use UdaSDK\Enums\Api\Integration\V3\Valuation\Simple\Get\Query\PriceBasisEnum;
 use UdaSDK\PulseAPISDK;
 
@@ -71,11 +71,7 @@ final class OperationsTest extends TestCase
     {
         $this->configure([self::json(['method' => 'ECO', 'avm_value' => 250000.5, 'avm_value_pm2' => 2500, 'comparables' => [], 'asset' => [], 'execution_ts' => 1.5, 'version' => '3'])], ['BearerToken' => 'tok']);
 
-        $params = new ValuationParams();
-        $params->lat = 40.458202;
-        $params->lon = -3.69779;
-        $params->area = 100;
-        $params->price_basis = PriceBasisEnum::Closing;
+        $params = new ValuationParams(lat: 40.458202, lon: -3.69779, area: 100, price_basis: PriceBasisEnum::Closing);
         $valuation = Valuation::get($params);
 
         self::assertInstanceOf(ValuationResult::class, $valuation);
@@ -91,8 +87,7 @@ final class OperationsTest extends TestCase
     {
         $this->configure([self::json(['cadastral_reference' => '1687710VK4718F0081FH', 'valuation_sale' => null, 'id_address_' => 12])], ['APIKeyHeader' => 'master-key']);
 
-        $params = new ReferenceParams();
-        $params->reference = '1687710VK4718F0081FH';
+        $params = new ReferenceParams(reference: '1687710VK4718F0081FH');
         $cadastre = Reference::get($params);
 
         self::assertInstanceOf(CadastralOutput::class, $cadastre);
@@ -109,9 +104,7 @@ final class OperationsTest extends TestCase
             'results' => [['id' => 'A-1', 'last_price' => 199000, 'n_rooms' => 3, 'location' => ['type' => 'Point', 'coordinates' => [-3.7, 40.4]]]],
         ])], ['BearerToken' => 'tok']);
 
-        $params = new ComparablesParams();
-        $params->lat = 40.4;
-        $params->lon = -3.7;
+        $params = new ComparablesParams(lat: 40.4, lon: -3.7);
         $result = Comparables::get($params);
 
         self::assertNotNull($result->results);

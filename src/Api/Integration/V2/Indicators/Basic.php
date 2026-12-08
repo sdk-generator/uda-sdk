@@ -13,8 +13,8 @@ final class Basic extends \UdaSDK\PulseAPISDK
      * Returns market indicators by boundary, period (YYYYQQ), operation, area
      * category, typology, subtypology and construction type.
      */
-    public static function get(?\UdaSDK\GetParams\Api\Integration\V2\Indicators\Basic $params = null): \UdaSDK\DTOs\IndicatorsResult
+    public static function get(?\UdaSDK\Params\Query\Api\Integration\V2\Indicators\Basic\Get $query = null): \UdaSDK\DTOs\IndicatorsResult
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Indicators\Basic::class)->get($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Indicators\Basic::class)->get($query);
     }
 }

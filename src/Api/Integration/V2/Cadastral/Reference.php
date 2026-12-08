@@ -12,8 +12,8 @@ final class Reference extends \UdaSDK\PulseAPISDK
      *
      * Detailed information about a cadastral reference.
      */
-    public static function get(\UdaSDK\GetParams\Api\Integration\V2\Cadastral\Reference $params): \UdaSDK\DTOs\CadastralOutput
+    public static function get(?\UdaSDK\Params\Query\Api\Integration\V2\Cadastral\Reference\Get $query = null): \UdaSDK\DTOs\CadastralOutput
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Cadastral\Reference::class)->get($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Cadastral\Reference::class)->get($query);
     }
 }

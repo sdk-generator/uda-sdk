@@ -8,7 +8,7 @@ use SDKGenerator\Runtime\Security\SecurityCredentials;
 use UdaSDK\Api\Backoffice\V1\CreateToken;
 use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
 use UdaSDK\Configuration;
-use UdaSDK\GetParams\Api\Integration\V3\Valuation\Simple as ValuationParams;
+use UdaSDK\Params\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationParams;
 use UdaSDK\PulseAPISDK;
 
 // 1. Access token from your consumer id and secret (valid about one hour).
@@ -24,10 +24,7 @@ $token = CreateToken::post();
 $configuration->securityCredentials = new SecurityCredentials(['BearerToken' => (string) $token->access_token]);
 PulseAPISDK::configure($configuration);
 
-$params = new ValuationParams();
-$params->address = 'CALLE HUESCA 27, MADRID';
-$params->area = 100;
-$params->rooms = 3;
+$params = new ValuationParams(address: 'CALLE HUESCA 27, MADRID', area: 100, rooms: 3);
 $valuation = Valuation::get($params);
 
 echo json_encode($valuation), "\n";

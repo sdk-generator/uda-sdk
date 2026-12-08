@@ -44,10 +44,13 @@ final class Advanced extends \UdaSDK\Client
      *
      * Comprehensive property data for a cadastral reference, including estimated sale and rent valuations.
      */
-    public function get(\UdaSDK\GetParams\Api\Integration\V2\Cadastral\Advanced $params): \UdaSDK\DTOs\CadastralAdvancedOutput
+    public function get(?\UdaSDK\Params\Query\Api\Integration\V2\Cadastral\Advanced\Get $query = null): \UdaSDK\DTOs\CadastralAdvancedOutput
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \UdaSDK\DTOs\CadastralAdvancedOutput $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

@@ -10,8 +10,8 @@ final class Activate extends \UdaSDK\PulseAPISDK
     /**
      * Activate Key (Application)
      */
-    public static function post(\UdaSDK\PostParams\Api\Backoffice\V1\App\Activate $params): string
+    public static function post(?\UdaSDK\Params\Query\Api\Backoffice\V1\App\Activate\Post $query = null): string
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\Activate::class)->post($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\Activate::class)->post($query);
     }
 }
