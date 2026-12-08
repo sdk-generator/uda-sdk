@@ -39,10 +39,10 @@ final class Basic extends \UdaSDK\Client
      *
      * Searches comparable assets by filters, for valuation, benchmarking or market analysis.
      */
-    public function get(?\UdaSDK\GetParams\Api\Integration\V2\Comparables\Search\Basic $params = null): \UdaSDK\DTOs\ComparablesResultsBasic
+    public function get(?\UdaSDK\Params\Query\Api\Integration\V2\Comparables\Search\Basic\Get $query = null): \UdaSDK\DTOs\ComparablesResultsBasic
     {
         /** @var \UdaSDK\DTOs\ComparablesResultsBasic $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

@@ -12,8 +12,8 @@ final class Basic extends \UdaSDK\PulseAPISDK
      *
      * Searches comparable assets by filters, for valuation, benchmarking or market analysis.
      */
-    public static function get(?\UdaSDK\GetParams\Api\Integration\V2\Comparables\Search\Basic $params = null): \UdaSDK\DTOs\ComparablesResultsBasic
+    public static function get(?\UdaSDK\Params\Query\Api\Integration\V2\Comparables\Search\Basic\Get $query = null): \UdaSDK\DTOs\ComparablesResultsBasic
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Comparables\Search\Basic::class)->get($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Comparables\Search\Basic::class)->get($query);
     }
 }

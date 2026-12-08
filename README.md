@@ -36,7 +36,7 @@ use SDKGenerator\Runtime\Security\SecurityCredentials;
 use UdaSDK\Api\Backoffice\V1\CreateToken;
 use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
 use UdaSDK\Configuration;
-use UdaSDK\GetParams\Api\Integration\V3\Valuation\Simple as ValuationParams;
+use UdaSDK\Params\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationParams;
 use UdaSDK\PulseAPISDK;
 
 // 1. Access token from your consumer id and secret (valid about one hour).
@@ -52,10 +52,7 @@ $token = CreateToken::post();
 $configuration->securityCredentials = new SecurityCredentials(['BearerToken' => $token->access_token]);
 PulseAPISDK::configure($configuration);
 
-$params = new ValuationParams();
-$params->address = 'CALLE HUESCA 27, MADRID';
-$params->area = 100;
-$params->rooms = 3;
+$params = new ValuationParams(address: 'CALLE HUESCA 27, MADRID', area: 100, rooms: 3);
 $valuation = Valuation::get($params);
 
 echo $valuation->avm_value, " EUR\n";
@@ -100,7 +97,7 @@ try {
 
 - uDA does not publish a single OpenAPI document for this API: the contract was rebuilt from the per-endpoint specifications of its documentation (see NOTICE.md). Some answers are typed from documented examples.
 - Coming from 0.1.x: 0.2.0 replaces every operation (the old ones were deprecated by uDA) and renames the facade `PulseAPIPROSDK` to `PulseAPISDK`; see [CHANGELOG.md](CHANGELOG.md).
-- Versions `0.x` are first releases: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation

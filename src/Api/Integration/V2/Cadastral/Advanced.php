@@ -12,8 +12,8 @@ final class Advanced extends \UdaSDK\PulseAPISDK
      *
      * Comprehensive property data for a cadastral reference, including estimated sale and rent valuations.
      */
-    public static function get(\UdaSDK\GetParams\Api\Integration\V2\Cadastral\Advanced $params): \UdaSDK\DTOs\CadastralAdvancedOutput
+    public static function get(?\UdaSDK\Params\Query\Api\Integration\V2\Cadastral\Advanced\Get $query = null): \UdaSDK\DTOs\CadastralAdvancedOutput
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Cadastral\Advanced::class)->get($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V2\Cadastral\Advanced::class)->get($query);
     }
 }

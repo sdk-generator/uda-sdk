@@ -40,10 +40,10 @@ final class Create extends \UdaSDK\Client
      *
      * Creates an application (consumer). A verification e-mail is sent; the consumer secret is shown once when the link is followed.
      */
-    public function post(?\UdaSDK\DTOs\ApplicationCreate $payload = null): \UdaSDK\DTOs\ApplicationCreated
+    public function post(\UdaSDK\DTOs\ApplicationCreate|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \UdaSDK\DTOs\ApplicationCreated
     {
         /** @var \UdaSDK\DTOs\ApplicationCreated $result */
-        $result = func_num_args() > 0 ? $this->executeBody(self::operation(self::POST), $payload) : $this->executeArguments(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

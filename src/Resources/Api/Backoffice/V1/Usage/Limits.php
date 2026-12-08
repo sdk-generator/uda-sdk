@@ -34,10 +34,10 @@ final class Limits extends \UdaSDK\Client
      *
      * Retrieves the usage limits and quotas configured for the current account or organization.
      */
-    public function get(?\UdaSDK\GetParams\Api\Backoffice\V1\Usage\Limits $params = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\Limits\Get\UsageLimitsCollection
+    public function get(?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\Limits\Get $query = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\Limits\Get\UsageLimitsCollection
     {
         /** @var \UdaSDK\Collections\Api\Backoffice\V1\Usage\Limits\Get\UsageLimitsCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

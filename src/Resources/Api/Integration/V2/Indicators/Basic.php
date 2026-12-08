@@ -35,10 +35,10 @@ final class Basic extends \UdaSDK\Client
      * Returns market indicators by boundary, period (YYYYQQ), operation, area
      * category, typology, subtypology and construction type.
      */
-    public function get(?\UdaSDK\GetParams\Api\Integration\V2\Indicators\Basic $params = null): \UdaSDK\DTOs\IndicatorsResult
+    public function get(?\UdaSDK\Params\Query\Api\Integration\V2\Indicators\Basic\Get $query = null): \UdaSDK\DTOs\IndicatorsResult
     {
         /** @var \UdaSDK\DTOs\IndicatorsResult $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

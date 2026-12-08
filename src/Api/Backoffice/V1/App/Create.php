@@ -12,11 +12,8 @@ final class Create extends \UdaSDK\PulseAPISDK
      *
      * Creates an application (consumer). A verification e-mail is sent; the consumer secret is shown once when the link is followed.
      */
-    public static function post(?\UdaSDK\DTOs\ApplicationCreate $payload = null): \UdaSDK\DTOs\ApplicationCreated
+    public static function post(\UdaSDK\DTOs\ApplicationCreate|\SDKGenerator\Runtime\Omitted $body = \SDKGenerator\Runtime\Omitted::Value): \UdaSDK\DTOs\ApplicationCreated
     {
-        if (func_num_args() <= 0) {
-            return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\Create::class)->post();
-        }
-        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\Create::class)->post($payload);
+        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\Create::class)->post($body);
     }
 }

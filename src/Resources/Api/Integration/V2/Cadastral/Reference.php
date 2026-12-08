@@ -34,10 +34,13 @@ final class Reference extends \UdaSDK\Client
      *
      * Detailed information about a cadastral reference.
      */
-    public function get(\UdaSDK\GetParams\Api\Integration\V2\Cadastral\Reference $params): \UdaSDK\DTOs\CadastralOutput
+    public function get(?\UdaSDK\Params\Query\Api\Integration\V2\Cadastral\Reference\Get $query = null): \UdaSDK\DTOs\CadastralOutput
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \UdaSDK\DTOs\CadastralOutput $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

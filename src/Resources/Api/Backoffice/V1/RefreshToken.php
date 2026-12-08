@@ -38,7 +38,7 @@ final class RefreshToken extends \UdaSDK\Client
     public function post(): \UdaSDK\DTOs\TokenResponse
     {
         /** @var \UdaSDK\DTOs\TokenResponse $result */
-        $result = $this->executeOperation(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST));
         return $result;
     }
 }

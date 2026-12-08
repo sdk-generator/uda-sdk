@@ -28,7 +28,7 @@ final class RotateKey extends \UdaSDK\Client
     public function post(): \UdaSDK\Responses\Api\Backoffice\V1\Users\RotateKey\Post
     {
         /** @var \UdaSDK\Responses\Api\Backoffice\V1\Users\RotateKey\Post $result */
-        $result = $this->executeOperation(self::operation(self::POST));
+        $result = $this->executeInputs(self::operation(self::POST));
         return $result;
     }
 }

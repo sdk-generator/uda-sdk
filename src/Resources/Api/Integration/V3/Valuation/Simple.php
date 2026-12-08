@@ -42,10 +42,10 @@ final class Simple extends \UdaSDK\Client
      * features). Each model is rated from 1 (low reliability) to 4 (high
      * reliability).
      */
-    public function get(?\UdaSDK\GetParams\Api\Integration\V3\Valuation\Simple $params = null): \UdaSDK\DTOs\ValuationResult
+    public function get(?\UdaSDK\Params\Query\Api\Integration\V3\Valuation\Simple\Get $query = null): \UdaSDK\DTOs\ValuationResult
     {
         /** @var \UdaSDK\DTOs\ValuationResult $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

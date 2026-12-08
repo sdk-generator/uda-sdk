@@ -12,8 +12,8 @@ final class Transactions extends \UdaSDK\PulseAPISDK
      *
      * Searches closed transactions as comparables. The documentation also declares an optional JSON body on this GET, left out here.
      */
-    public static function get(?\UdaSDK\GetParams\Api\Integration\V1\Comparables\Search\Transactions $params = null): \UdaSDK\DTOs\ComparablesResultsBasic
+    public static function get(?\UdaSDK\Params\Query\Api\Integration\V1\Comparables\Search\Transactions\Get $query = null): \UdaSDK\DTOs\ComparablesResultsBasic
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V1\Comparables\Search\Transactions::class)->get($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Integration\V1\Comparables\Search\Transactions::class)->get($query);
     }
 }

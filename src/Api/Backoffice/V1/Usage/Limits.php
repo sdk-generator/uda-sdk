@@ -12,8 +12,8 @@ final class Limits extends \UdaSDK\PulseAPISDK
      *
      * Retrieves the usage limits and quotas configured for the current account or organization.
      */
-    public static function get(?\UdaSDK\GetParams\Api\Backoffice\V1\Usage\Limits $params = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\Limits\Get\UsageLimitsCollection
+    public static function get(?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\Limits\Get $query = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\Limits\Get\UsageLimitsCollection
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\Usage\Limits::class)->get($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\Usage\Limits::class)->get($query);
     }
 }

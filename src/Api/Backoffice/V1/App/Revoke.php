@@ -10,8 +10,8 @@ final class Revoke extends \UdaSDK\PulseAPISDK
     /**
      * Revoke Key (Application)
      */
-    public static function post(\UdaSDK\PostParams\Api\Backoffice\V1\App\Revoke $params): string
+    public static function post(?\UdaSDK\Params\Query\Api\Backoffice\V1\App\Revoke\Post $query = null): string
     {
-        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\Revoke::class)->post($params);
+        return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\Revoke::class)->post($query);
     }
 }

@@ -34,10 +34,10 @@ final class Transactions extends \UdaSDK\Client
      *
      * Searches closed transactions as comparables. The documentation also declares an optional JSON body on this GET, left out here.
      */
-    public function get(?\UdaSDK\GetParams\Api\Integration\V1\Comparables\Search\Transactions $params = null): \UdaSDK\DTOs\ComparablesResultsBasic
+    public function get(?\UdaSDK\Params\Query\Api\Integration\V1\Comparables\Search\Transactions\Get $query = null): \UdaSDK\DTOs\ComparablesResultsBasic
     {
         /** @var \UdaSDK\DTOs\ComparablesResultsBasic $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

@@ -35,10 +35,10 @@ final class Basic extends \UdaSDK\Client
      * KPIs and property data for a cadastral reference, to evaluate whether
      * the asset meets the criteria for preliminary mortgage approval.
      */
-    public function get(?\UdaSDK\GetParams\Api\Integration\V1\Mortgage\Basic $params = null): \UdaSDK\DTOs\MortgagePreApproval
+    public function get(?\UdaSDK\Params\Query\Api\Integration\V1\Mortgage\Basic\Get $query = null): \UdaSDK\DTOs\MortgagePreApproval
     {
         /** @var \UdaSDK\DTOs\MortgagePreApproval $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

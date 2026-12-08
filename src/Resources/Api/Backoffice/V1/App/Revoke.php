@@ -32,10 +32,13 @@ final class Revoke extends \UdaSDK\Client
     /**
      * Revoke Key (Application)
      */
-    public function post(\UdaSDK\PostParams\Api\Backoffice\V1\App\Revoke $params): string
+    public function post(?\UdaSDK\Params\Query\Api\Backoffice\V1\App\Revoke\Post $query = null): string
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var string $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), query: $query);
         return $result;
     }
 }

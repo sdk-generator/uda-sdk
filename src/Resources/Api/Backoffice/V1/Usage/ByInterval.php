@@ -34,10 +34,10 @@ final class ByInterval extends \UdaSDK\Client
      *
      * Returns aggregated usage statistics for a given time interval and entity type.
      */
-    public function getByEntity(\UdaSDK\PathParams\Api\Backoffice\V1\Usage\ByInterval\ByEntity $identifier, ?\UdaSDK\GetParams\Api\Backoffice\V1\Usage\ByInterval\ByEntity $params = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get\ByIntervalByEntityCollection
+    public function getByEntity(\UdaSDK\PathParams\Api\Backoffice\V1\Usage\ByInterval\ByEntity $identifier, ?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get $query = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get\ByIntervalByEntityCollection
     {
         /** @var \UdaSDK\Collections\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get\ByIntervalByEntityCollection $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ENTITY), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ENTITY), path: $identifier, query: $query);
         return $result;
     }
 }
