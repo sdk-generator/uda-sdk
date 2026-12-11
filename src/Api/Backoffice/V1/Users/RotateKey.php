@@ -12,7 +12,7 @@ final class RotateKey extends \UdaSDK\PulseAPISDK
      *
      * Generates a new master API Key and invalidates the old one.
      */
-    public static function post(): \UdaSDK\Responses\Api\Backoffice\V1\Users\RotateKey\Post
+    public static function post(): \stdClass
     {
         return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\Users\RotateKey::class)->post();
     }

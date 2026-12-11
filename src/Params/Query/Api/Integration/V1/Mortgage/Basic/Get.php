@@ -6,11 +6,7 @@ namespace UdaSDK\Params\Query\Api\Integration\V1\Mortgage\Basic;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'reference' => 'reference',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $reference;
 

@@ -15,7 +15,7 @@ final class ValidationError extends \SDKGenerator\Runtime\DTO
         'type',
     ];
 
-    public \UdaSDK\Collections\ValidationError\LocCollection $loc;
+    public \UdaSDK\Collections\ValidationError\LocArray $loc;
     public string $msg;
     public string $type;
 

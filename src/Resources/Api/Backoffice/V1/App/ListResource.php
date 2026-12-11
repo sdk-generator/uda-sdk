@@ -17,15 +17,15 @@ final class ListResource extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'responseType' => '\\UdaSDK\\Collections\\Api\\Backoffice\\V1\\App\\ListResource\\Get\\AppListResourceCollection',
+        'responseType' => '\\UdaSDK\\Collections\\ApplicationArray',
     ];
 
     /**
      * List (Application)
      */
-    public function get(): \UdaSDK\Collections\Api\Backoffice\V1\App\ListResource\Get\AppListResourceCollection
+    public function get(): \UdaSDK\Collections\ApplicationArray
     {
-        /** @var \UdaSDK\Collections\Api\Backoffice\V1\App\ListResource\Get\AppListResourceCollection $result */
+        /** @var \UdaSDK\Collections\ApplicationArray $result */
         $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }

@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
-namespace UdaSDK\Enums\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get\Path;
+namespace UdaSDK\Enums;
 
-enum PathIntervalEnum: string
+/**
+ * Used by:
+ * - Api.Backoffice.V1.Usage.ByInterval.ByEntity.Get.Path.Interval
+ */
+enum IntervalEnum: string
 {
     case Day = 'day';
     case Minute = 'minute';

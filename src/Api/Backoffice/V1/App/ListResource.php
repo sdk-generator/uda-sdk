@@ -10,7 +10,7 @@ final class ListResource extends \UdaSDK\PulseAPISDK
     /**
      * List (Application)
      */
-    public static function get(): \UdaSDK\Collections\Api\Backoffice\V1\App\ListResource\Get\AppListResourceCollection
+    public static function get(): \UdaSDK\Collections\ApplicationArray
     {
         return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\App\ListResource::class)->get();
     }

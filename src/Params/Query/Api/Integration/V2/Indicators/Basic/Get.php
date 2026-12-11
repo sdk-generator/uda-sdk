@@ -6,28 +6,7 @@ namespace UdaSDK\Params\Query\Api\Integration\V2\Indicators\Basic;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'address' => 'address',
-            'ascending' => 'ascending',
-            'category' => 'category',
-            'construction_type' => 'construction_type',
-            'end_date' => 'end_date',
-            'geometry' => 'geometry',
-            'lat' => 'lat',
-            'limit' => 'limit',
-            'lon' => 'lon',
-            'operation' => 'operation',
-            'page_num' => 'page_num',
-            'period_code' => 'period_code',
-            'property_type' => 'property_type',
-            'resolution' => 'resolution',
-            'sort_by' => 'sort_by',
-            'start_date' => 'start_date',
-            'subtypology_type' => 'subtypology_type',
-            'typology_type' => 'typology_type',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $address;
     public ?int $ascending;

@@ -17,10 +17,6 @@ final class Simple extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\UdaSDK\\DTOs\\ErrorDetail',
-            422 => '\\UdaSDK\\DTOs\\ErrorDetail',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\UdaSDK\\DTOs\\ErrorDetail',

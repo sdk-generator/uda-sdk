@@ -17,16 +17,13 @@ final class Limits extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\UdaSDK\\DTOs\\ErrorDetail',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\UdaSDK\\DTOs\\ErrorDetail',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\UdaSDK\\Collections\\Api\\Backoffice\\V1\\Usage\\Limits\\Get\\UsageLimitsCollection',
+        'responseType' => '\\UdaSDK\\Collections\\UsageLimitArray',
     ];
 
     /**
@@ -34,9 +31,9 @@ final class Limits extends \UdaSDK\Client
      *
      * Retrieves the usage limits and quotas configured for the current account or organization.
      */
-    public function get(?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\Limits\Get $query = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\Limits\Get\UsageLimitsCollection
+    public function get(?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\Limits\Get $query = null): \UdaSDK\Collections\UsageLimitArray
     {
-        /** @var \UdaSDK\Collections\Api\Backoffice\V1\Usage\Limits\Get\UsageLimitsCollection $result */
+        /** @var \UdaSDK\Collections\UsageLimitArray $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }

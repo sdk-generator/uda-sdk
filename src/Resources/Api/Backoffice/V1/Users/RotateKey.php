@@ -17,7 +17,7 @@ final class RotateKey extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'responseType' => '\\UdaSDK\\Responses\\Api\\Backoffice\\V1\\Users\\RotateKey\\Post',
+        'responseType' => '\\stdClass',
     ];
 
     /**
@@ -25,9 +25,9 @@ final class RotateKey extends \UdaSDK\Client
      *
      * Generates a new master API Key and invalidates the old one.
      */
-    public function post(): \UdaSDK\Responses\Api\Backoffice\V1\Users\RotateKey\Post
+    public function post(): \stdClass
     {
-        /** @var \UdaSDK\Responses\Api\Backoffice\V1\Users\RotateKey\Post $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::POST));
         return $result;
     }

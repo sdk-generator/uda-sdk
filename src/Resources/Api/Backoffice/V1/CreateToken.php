@@ -18,9 +18,6 @@ final class CreateToken extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            403 => '\\UdaSDK\\DTOs\\ErrorDetail',
-        ],
         'errorResponses' => [
             403 => [
                 'type' => '\\UdaSDK\\DTOs\\ErrorDetail',

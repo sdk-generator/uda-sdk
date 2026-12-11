@@ -6,7 +6,7 @@ namespace UdaSDK\DTOs\ComparableBasic;
 
 final class TypeNameDTO extends \SDKGenerator\Runtime\AnyOf
 {
-    protected const array TYPES = [\UdaSDK\DTOs\NameDTOVariant1DTO::class, 'string', 'null'];
+    protected const array TYPES = [\stdClass::class, 'string', 'null'];
     protected const array SELECTOR = [
         [
             'json' => [

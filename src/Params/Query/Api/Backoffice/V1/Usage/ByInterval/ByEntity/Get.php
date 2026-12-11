@@ -6,14 +6,7 @@ namespace UdaSDK\Params\Query\Api\Backoffice\V1\Usage\ByInterval\ByEntity;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'email' => 'email',
-            'endpoint' => 'endpoint',
-            'success' => 'success',
-            'window' => 'window',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $email;
     public ?string $endpoint;
