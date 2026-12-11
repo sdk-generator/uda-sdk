@@ -17,9 +17,6 @@ final class RotateSecret extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            422 => '\\UdaSDK\\DTOs\\HTTPValidationError',
-        ],
         'errorResponses' => [
             422 => [
                 'type' => '\\UdaSDK\\DTOs\\HTTPValidationError',

@@ -6,10 +6,10 @@ namespace UdaSDK\DTOs;
 
 final class ValuationResult extends \SDKGenerator\Runtime\DTO
 {
-    public \UdaSDK\DTOs\ValuationResult\AssetMap $asset;
+    public \stdClass $asset;
     public float $avm_value;
     public float $avm_value_pm2;
-    public \UdaSDK\Collections\ValuationResult\ComparablesCollection $comparables;
+    public \UdaSDK\Collections\ComparablesArray $comparables;
     public float $execution_ts;
     public string $method;
     public string $version;

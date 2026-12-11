@@ -17,16 +17,13 @@ final class ByInterval extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\UdaSDK\\DTOs\\ErrorDetail',
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\UdaSDK\\DTOs\\ErrorDetail',
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\UdaSDK\\Collections\\Api\\Backoffice\\V1\\Usage\\ByInterval\\ByEntity\\Get\\ByIntervalByEntityCollection',
+        'responseType' => '\\UdaSDK\\Collections\\UsageRecordArray',
     ];
 
     /**
@@ -34,9 +31,9 @@ final class ByInterval extends \UdaSDK\Client
      *
      * Returns aggregated usage statistics for a given time interval and entity type.
      */
-    public function getByEntity(\UdaSDK\PathParams\Api\Backoffice\V1\Usage\ByInterval\ByEntity $identifier, ?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get $query = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get\ByIntervalByEntityCollection
+    public function getByEntity(\UdaSDK\PathParams\Api\Backoffice\V1\Usage\ByInterval\ByEntity $identifier, ?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get $query = null): \UdaSDK\Collections\UsageRecordArray
     {
-        /** @var \UdaSDK\Collections\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get\ByIntervalByEntityCollection $result */
+        /** @var \UdaSDK\Collections\UsageRecordArray $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_ENTITY), path: $identifier, query: $query);
         return $result;
     }

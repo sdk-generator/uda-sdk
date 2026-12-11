@@ -22,7 +22,7 @@ Valuations, market indicators, cadastral data, comparables, mortgage pre-approva
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or later. The package uses sdk-runtime 3.x.
 
 ```bash
 composer require sdk-generator/uda-sdk
@@ -30,8 +30,12 @@ composer require sdk-generator/uda-sdk
 
 ## Quick start
 
+Set `UDA_CONSUMER_ID` and `UDA_CONSUMER_SECRET` in the environment.
+
 ```php
 <?php
+require __DIR__ . '/vendor/autoload.php';
+
 use SDKGenerator\Runtime\Security\SecurityCredentials;
 use UdaSDK\Api\Backoffice\V1\CreateToken;
 use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
@@ -55,7 +59,9 @@ PulseAPISDK::configure($configuration);
 $params = new ValuationParams(address: 'CALLE HUESCA 27, MADRID', area: 100, rooms: 3);
 $valuation = Valuation::get($params);
 
-echo $valuation->avm_value, " EUR\n";
+if (isset($valuation->avm_value)) {
+    echo $valuation->avm_value, " EUR\n";
+}
 ```
 
 The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md). Use `https://api-pre.urbandataanalytics.com` as `baseUrl` for the PRE/UAT environment; each environment has its own credentials.

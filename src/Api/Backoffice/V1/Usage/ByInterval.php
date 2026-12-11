@@ -12,7 +12,7 @@ final class ByInterval extends \UdaSDK\PulseAPISDK
      *
      * Returns aggregated usage statistics for a given time interval and entity type.
      */
-    public static function getByEntity(\UdaSDK\PathParams\Api\Backoffice\V1\Usage\ByInterval\ByEntity $identifier, ?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get $query = null): \UdaSDK\Collections\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get\ByIntervalByEntityCollection
+    public static function getByEntity(\UdaSDK\PathParams\Api\Backoffice\V1\Usage\ByInterval\ByEntity $identifier, ?\UdaSDK\Params\Query\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get $query = null): \UdaSDK\Collections\UsageRecordArray
     {
         return self::client()->resource(\UdaSDK\Resources\Api\Backoffice\V1\Usage\ByInterval::class)->getByEntity($identifier, $query);
     }

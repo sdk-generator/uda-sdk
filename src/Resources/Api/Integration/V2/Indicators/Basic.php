@@ -17,9 +17,6 @@ final class Basic extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            422 => '\\UdaSDK\\DTOs\\ErrorDetail',
-        ],
         'errorResponses' => [
             422 => [
                 'type' => '\\UdaSDK\\DTOs\\ErrorDetail',

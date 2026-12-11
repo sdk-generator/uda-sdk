@@ -23,7 +23,7 @@ use UdaSDK\DTOs\ValuationResult;
 use UdaSDK\Params\Query\Api\Integration\V2\Cadastral\Reference\Get as ReferenceParams;
 use UdaSDK\Params\Query\Api\Integration\V2\Comparables\Search\Basic\Get as ComparablesParams;
 use UdaSDK\Params\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationParams;
-use UdaSDK\Enums\Api\Integration\V3\Valuation\Simple\Get\Query\PriceBasisEnum;
+use UdaSDK\Enums\PriceBasisEnum;
 use UdaSDK\PulseAPISDK;
 
 /** Offline: requests go to a Guzzle mock, so the URL, headers and decoded answers are checked without the live service. */
@@ -69,7 +69,7 @@ final class OperationsTest extends TestCase
 
     public function testValuationSendsQueryAndBearerToken(): void
     {
-        $this->configure([self::json(['method' => 'ECO', 'avm_value' => 250000.5, 'avm_value_pm2' => 2500, 'comparables' => [], 'asset' => [], 'execution_ts' => 1.5, 'version' => '3'])], ['BearerToken' => 'tok']);
+        $this->configure([self::json(['method' => 'ECO', 'avm_value' => 250000.5, 'avm_value_pm2' => 2500, 'comparables' => [], 'asset' => (object) [], 'execution_ts' => 1.5, 'version' => '3'])], ['BearerToken' => 'tok']);
 
         $params = new ValuationParams(lat: 40.458202, lon: -3.69779, area: 100, price_basis: PriceBasisEnum::Closing);
         $valuation = Valuation::get($params);
@@ -99,7 +99,7 @@ final class OperationsTest extends TestCase
     public function testComparablesAreATypedCollection(): void
     {
         $this->configure([self::json([
-            'query_params' => [], 'query_asset' => null, 'message' => 'ok', 'code' => 200,
+            'query_params' => (object) [], 'query_asset' => null, 'message' => 'ok', 'code' => 200,
             'pagination' => ['num_results' => 1, 'page_current' => 1, 'total_count' => 1, 'page_count' => 1],
             'results' => [['id' => 'A-1', 'last_price' => 199000, 'n_rooms' => 3, 'location' => ['type' => 'Point', 'coordinates' => [-3.7, 40.4]]]],
         ])], ['BearerToken' => 'tok']);

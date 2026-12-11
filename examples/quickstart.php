@@ -21,10 +21,12 @@ PulseAPISDK::configure($configuration);
 $token = CreateToken::post();
 
 // 2. Value an asset with it.
-$configuration->securityCredentials = new SecurityCredentials(['BearerToken' => (string) $token->access_token]);
+$configuration->securityCredentials = new SecurityCredentials(['BearerToken' => $token->access_token]);
 PulseAPISDK::configure($configuration);
 
 $params = new ValuationParams(address: 'CALLE HUESCA 27, MADRID', area: 100, rooms: 3);
 $valuation = Valuation::get($params);
 
-echo json_encode($valuation), "\n";
+if (isset($valuation->avm_value)) {
+    echo $valuation->avm_value, " EUR\n";
+}

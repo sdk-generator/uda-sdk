@@ -17,9 +17,6 @@ final class Reference extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            404 => '\\UdaSDK\\DTOs\\ErrorDetail',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\UdaSDK\\DTOs\\ErrorDetail',

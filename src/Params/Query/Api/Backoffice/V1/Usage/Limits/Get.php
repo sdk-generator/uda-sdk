@@ -6,11 +6,7 @@ namespace UdaSDK\Params\Query\Api\Backoffice\V1\Usage\Limits;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'window' => 'window',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public ?string $window;
 

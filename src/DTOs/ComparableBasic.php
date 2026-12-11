@@ -101,7 +101,7 @@ final class ComparableBasic extends \SDKGenerator\Runtime\DTO
     public ?int $property_type_id;
     public ?string $property_type_name;
     public ?string $retail_listing;
-    public ?\UdaSDK\DTOs\ComparableBasic\ScoreMap $score;
+    public ?\stdClass $score;
     public ?int $similarity;
     public ?string $subtypology_name;
     public ?int $subtypology_type_id;

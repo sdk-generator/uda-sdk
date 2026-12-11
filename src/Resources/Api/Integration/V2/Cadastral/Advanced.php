@@ -17,22 +17,17 @@ final class Advanced extends \UdaSDK\Client
                 'APIKeyHeader' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\UdaSDK\\Responses\\Errors\\Api\\Integration\\V2\\Cadastral\\Advanced\\GetStatus400Response',
-            422 => '\\UdaSDK\\Responses\\Errors\\Api\\Integration\\V2\\Cadastral\\Advanced\\GetStatus422Response',
-            429 => '\\UdaSDK\\Responses\\Errors\\Api\\Integration\\V2\\Cadastral\\Advanced\\GetStatus429Response',
-        ],
         'errorResponses' => [
             400 => [
-                'type' => '\\UdaSDK\\Responses\\Errors\\Api\\Integration\\V2\\Cadastral\\Advanced\\GetStatus400Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             422 => [
-                'type' => '\\UdaSDK\\Responses\\Errors\\Api\\Integration\\V2\\Cadastral\\Advanced\\GetStatus422Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
             429 => [
-                'type' => '\\UdaSDK\\Responses\\Errors\\Api\\Integration\\V2\\Cadastral\\Advanced\\GetStatus429Response',
+                'type' => '\\stdClass',
                 'schemaNullable' => false,
             ],
         ],
