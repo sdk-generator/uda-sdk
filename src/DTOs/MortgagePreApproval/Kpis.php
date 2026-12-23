@@ -1,11 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace UdaSDK\DTO;
+namespace UdaSDK\DTOs\MortgagePreApproval;
 
 use \SDKRuntime\Models\DTO;
+use \UdaSDK\DTOs\AdminValues;
 
-final class MortgagePreApprovalKpis extends DTO
+final class Kpis extends DTO
 {
     public ?float $liquidity_4q;
 

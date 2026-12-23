@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\HTTPValidationError;
+use \UdaSDK\DTOs\HTTPValidationError;
 use \UdaSDK\Query\ConsumerIdQuery;
 
 final class ApiBackofficeV1AppRotateSecretApi extends UdaSDK

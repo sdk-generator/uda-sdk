@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\{ErrorDetail, MortgagePreApproval};
+use \UdaSDK\DTOs\{ErrorDetail, MortgagePreApproval};
 use \UdaSDK\Query\GetMortgageBasicApiIntegrationV1MortgageBasicGetQuery;
 
 final class ApiIntegrationV1MortgageBasicApi extends UdaSDK

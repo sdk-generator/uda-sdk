@@ -13,6 +13,8 @@ Valuations, market indicators, cadastral data, comparables, mortgage pre-approva
 
 ## Runtime 4 preview
 
+Import [`CadastralOutput`](docs/OPERATIONS.md#dto-imports) from `UdaSDK\DTOs`.
+
 See the [Runtime 4 authenticated cadastral lookup](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.6.0 on Runtime 3.
 
 ## Why this SDK

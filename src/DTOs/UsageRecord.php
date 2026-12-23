@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace UdaSDK\DTO;
+namespace UdaSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
 
-final class UsageLimit extends DTO
+final class UsageRecord extends DTO
 {
     public string $company;
 
@@ -17,13 +17,11 @@ final class UsageLimit extends DTO
 
     public string $interval;
 
-    public int $limit;
-
     public int $request_count;
 
     public string $start_time;
 
     public int $success;
 
-    public float $usage;
+    public ?string $user;
 }

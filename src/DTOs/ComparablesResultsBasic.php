@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace UdaSDK\DTO;
+namespace UdaSDK\DTOs;
 
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;

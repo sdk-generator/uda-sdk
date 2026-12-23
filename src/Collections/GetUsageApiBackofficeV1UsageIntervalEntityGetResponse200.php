@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace UdaSDK\Collections;
 
 use \TypedArray\TypedCollection;
-use \UdaSDK\DTO\UsageRecord;
+use \UdaSDK\DTOs\UsageRecord;
 
 final class GetUsageApiBackofficeV1UsageIntervalEntityGetResponse200 extends TypedCollection
 {

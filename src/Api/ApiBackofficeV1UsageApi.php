@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
 use \UdaSDK\Collections\GetUsageApiBackofficeV1UsageIntervalEntityGetResponse200;
-use \UdaSDK\DTO\ErrorDetail;
+use \UdaSDK\DTOs\ErrorDetail;
 use \UdaSDK\Path\EntityIntervalPath;
 use \UdaSDK\Query\GetUsageApiBackofficeV1UsageIntervalEntityGetQuery;
 

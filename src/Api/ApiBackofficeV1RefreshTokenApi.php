@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\{ErrorDetail, TokenResponse};
+use \UdaSDK\DTOs\{ErrorDetail, TokenResponse};
 
 final class ApiBackofficeV1RefreshTokenApi extends UdaSDK
 {

@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\{ApplicationCreate, ApplicationCreated, HTTPValidationError};
+use \UdaSDK\DTOs\{ApplicationCreate, ApplicationCreated, HTTPValidationError};
 
 final class ApiBackofficeV1AppCreateApi extends UdaSDK
 {

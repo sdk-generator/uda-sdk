@@ -8,7 +8,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
 use \UdaSDK\Collections\GetLimitsApiBackofficeV1UsageLimitsGetResponse200;
-use \UdaSDK\DTO\ErrorDetail;
+use \UdaSDK\DTOs\ErrorDetail;
 use \UdaSDK\Query\GetLimitsApiBackofficeV1UsageLimitsGetQuery;
 
 final class ApiBackofficeV1UsageLimitsApi extends UdaSDK

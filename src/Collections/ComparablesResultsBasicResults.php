@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace UdaSDK\Collections;
 
 use \TypedArray\TypedCollection;
-use \UdaSDK\DTO\ComparableBasic;
+use \UdaSDK\DTOs\ComparableBasic;
 
 final class ComparablesResultsBasicResults extends TypedCollection
 {

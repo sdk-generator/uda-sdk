@@ -15,7 +15,7 @@ use \UdaSDK\Api\{
     ApiIntegrationV2ComparablesSearchBasicApi as Comparables,
     ApiIntegrationV3ValuationSimpleApi as Valuation
 };
-use \UdaSDK\DTO\{CadastralOutput, ComparableBasic, TokenResponse, ValuationResult};
+use \UdaSDK\DTOs\{CadastralOutput, ComparableBasic, TokenResponse, ValuationResult};
 use \UdaSDK\Enums\PriceBasis;
 use \UdaSDK\Query\{
     QueryBasicApiIntegrationV2ComparablesSearchBasicGetQuery as ComparablesQuery,

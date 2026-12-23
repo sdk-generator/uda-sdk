@@ -8,7 +8,7 @@ use \stdClass;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\CadastralAdvancedOutput;
+use \UdaSDK\DTOs\CadastralAdvancedOutput;
 use \UdaSDK\Query\ReferenceQuery;
 
 final class ApiIntegrationV2CadastralAdvancedApi extends UdaSDK

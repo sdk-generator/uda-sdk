@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\{ComparablesResultsBasic, HTTPValidationError};
+use \UdaSDK\DTOs\{ComparablesResultsBasic, HTTPValidationError};
 use \UdaSDK\Query\QueryTransactionsApiIntegrationV1ComparablesSearchTransactionsGetQuery;
 
 final class ApiIntegrationV1ComparablesSearchTransactionsApi extends UdaSDK

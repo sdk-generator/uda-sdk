@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\{CadastralOutput, ErrorDetail};
+use \UdaSDK\DTOs\{CadastralOutput, ErrorDetail};
 use \UdaSDK\Query\ReferenceQuery;
 
 final class ApiIntegrationV2CadastralReferenceApi extends UdaSDK

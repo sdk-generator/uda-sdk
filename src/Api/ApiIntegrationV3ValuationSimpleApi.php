@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\{ErrorDetail, ValuationResult};
+use \UdaSDK\DTOs\{ErrorDetail, ValuationResult};
 use \UdaSDK\Query\ValuationSimpleApiIntegrationV3ValuationSimpleGetQuery;
 
 final class ApiIntegrationV3ValuationSimpleApi extends UdaSDK

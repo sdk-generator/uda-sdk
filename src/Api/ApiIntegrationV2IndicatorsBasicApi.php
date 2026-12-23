@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
-use \UdaSDK\DTO\{ErrorDetail, IndicatorsResult};
+use \UdaSDK\DTOs\{ErrorDetail, IndicatorsResult};
 use \UdaSDK\Query\GetBasicApiIntegrationV2IndicatorsBasicGetQuery;
 
 final class ApiIntegrationV2IndicatorsBasicApi extends UdaSDK

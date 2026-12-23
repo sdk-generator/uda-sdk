@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace UdaSDK\DTO;
+namespace UdaSDK\DTOs\MortgagePreApproval;
 
 use \SDKRuntime\Models\DTO;
 
-final class MortgagePreApprovalAvm extends DTO
+final class Avm extends DTO
 {
     public int $confidence_score;
 

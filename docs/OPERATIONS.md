@@ -1,5 +1,13 @@
 # uDA Pulse SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`CadastralOutput`](../src/DTOs/CadastralOutput.php) in this SDK.
+
+```php
+use \UdaSDK\DTOs\CadastralOutput;
+```
+
 ## Runtime 4 preview
 
 Supply your access token as `$accessToken`. The connector selects the `BearerToken` scheme declared by the operation. For a master key, configure `APIKeyHeader` instead.
