@@ -1,5 +1,28 @@
 # uDA Pulse SDK for PHP: operations
 
+## Runtime 4 preview
+
+Supply your access token as `$accessToken`. The connector selects the `BearerToken` scheme declared by the operation. For a master key, configure `APIKeyHeader` instead.
+
+```php
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
+use \UdaSDK\Api\ApiIntegrationV2CadastralReferenceApi as Reference;
+use \UdaSDK\Query\ReferenceQuery;
+
+$connector = new Connector(
+    Reference::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['BearerToken' => new Bearer($accessToken)]),
+);
+$query = new ReferenceQuery(['reference' => '1687710VK4718F0081FH']);
+$record = Reference::get($query, $connector);
+```
+
+See the [generated API classes](../src/Api) and [offline tests](../Tests/OperationsTest.php).
+
+## Runtime 3 operations for 0.6.0
+
 17 operations. Each is a static method of a facade class (`UdaSDK\...`); configure the SDK once with `PulseAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Area | Operation | HTTP | Path | Call |

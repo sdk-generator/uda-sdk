@@ -11,6 +11,10 @@ Valuations, market indicators, cadastral data, comparables, mortgage pre-approva
 
 > Unofficial. Not affiliated with, endorsed by or supported by uDA Real Estate Data / Accumin Intelligence. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+See the [Runtime 4 authenticated cadastral lookup](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.6.0 on Runtime 3.
+
 ## Why this SDK
 
 - 17 operations of the current Pulse API: valuation v3, indicators, cadastral by reference and advanced, comparables (listings and transactions), mortgage pre-approval, access and refresh tokens, consumer applications, usage and limits.
