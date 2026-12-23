@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace UdaSDK\Enums;
+namespace UdaSDK\Enums\Api\Integration\V3\Valuation\Simple\Get;
 
-enum PriceBasis: string
+enum QueryPriceBasis: string
 {
     case Asking = 'asking';
     case Closing = 'closing';

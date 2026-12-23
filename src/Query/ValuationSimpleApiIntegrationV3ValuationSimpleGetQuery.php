@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace UdaSDK\Query;
 
 use \SDKRuntime\Request\QueryParams;
-use \UdaSDK\Enums\PriceBasis;
+use \UdaSDK\Enums\Api\Integration\V3\Valuation\Simple\Get\QueryPriceBasis;
 
 final class ValuationSimpleApiIntegrationV3ValuationSimpleGetQuery extends QueryParams
 {
@@ -42,7 +42,7 @@ final class ValuationSimpleApiIntegrationV3ValuationSimpleGetQuery extends Query
 
     public int $operation;
 
-    public PriceBasis $price_basis;
+    public QueryPriceBasis $price_basis;
 
     public int $property_type;
 

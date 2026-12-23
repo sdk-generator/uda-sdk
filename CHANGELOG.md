@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Name inline enums after their parent and field in the Runtime 4 preview. Check [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading.
 - Update [DTO imports](docs/OPERATIONS.md#dto-imports) for the Runtime 4 preview. Named types follow the schema and inline types follow the route.
 - Use generated `Api` operations with `Connector` and named `Security` schemes for consumer credentials, bearer tokens and API keys. See the [Runtime 4 authenticated cadastral lookup](docs/OPERATIONS.md#runtime-4-preview).
 

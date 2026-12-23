@@ -9,13 +9,13 @@ use \SDKRuntime\Connector;
 use \UdaSDK\UdaSDK;
 use \UdaSDK\Collections\GetUsageApiBackofficeV1UsageIntervalEntityGetResponse200;
 use \UdaSDK\DTOs\ErrorDetail;
-use \UdaSDK\Path\EntityIntervalPath;
+use \UdaSDK\Path\GetUsageApiBackofficeV1UsageIntervalEntityGetPath;
 use \UdaSDK\Query\GetUsageApiBackofficeV1UsageIntervalEntityGetQuery;
 
 final class ApiBackofficeV1UsageApi extends UdaSDK
 {
     public static function getByIntervalAndEntity(
-        EntityIntervalPath $path,
+        GetUsageApiBackofficeV1UsageIntervalEntityGetPath $path,
         ?GetUsageApiBackofficeV1UsageIntervalEntityGetQuery $query = null,
         ?Connector $connector = null,
         string|int|null $server = null,

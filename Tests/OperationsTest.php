@@ -16,7 +16,7 @@ use \UdaSDK\Api\{
     ApiIntegrationV3ValuationSimpleApi as Valuation
 };
 use \UdaSDK\DTOs\{CadastralOutput, ComparableBasic, TokenResponse, ValuationResult};
-use \UdaSDK\Enums\PriceBasis;
+use \UdaSDK\Enums\Api\Integration\V3\Valuation\Simple\Get\QueryPriceBasis;
 use \UdaSDK\Query\{
     QueryBasicApiIntegrationV2ComparablesSearchBasicGetQuery as ComparablesQuery,
     ReferenceQuery,
@@ -78,7 +78,7 @@ final class OperationsTest extends TestCase
         ], ['BearerToken' => new Bearer('tok')]);
 
         $params = new ValuationQuery([
-            'lat' => 40.458202, 'lon' => -3.69779, 'area' => 100, 'price_basis' => PriceBasis::Closing,
+            'lat' => 40.458202, 'lon' => -3.69779, 'area' => 100, 'price_basis' => QueryPriceBasis::Closing,
         ]);
         $valuation = Valuation::get($params, $connector);
 

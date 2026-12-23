@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace UdaSDK\Enums;
+namespace UdaSDK\Enums\Api\Backoffice\V1\Usage\ByInterval\ByEntity\Get;
 
-enum Interval: string
+enum PathInterval: string
 {
     case Day = 'day';
     case Minute = 'minute';
