@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace UdaSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\UdaSDK\DTOs\ValidationError> */
-final class ValidationErrorArray extends \TypedArray\TypedArray
+use \TypedArray\TypedCollection;
+use \UdaSDK\DTOs\ValidationError;
+
+final class ValidationErrorArray extends TypedCollection
 {
-    protected string $expected_type = \UdaSDK\DTOs\ValidationError::class;
+    protected ValidationError $type;
 }

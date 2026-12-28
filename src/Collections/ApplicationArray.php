@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace UdaSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\UdaSDK\DTOs\Application> */
-final class ApplicationArray extends \TypedArray\TypedArray
+use \TypedArray\TypedCollection;
+use \UdaSDK\DTOs\Application;
+
+final class ApplicationArray extends TypedCollection
 {
-    protected string $expected_type = \UdaSDK\DTOs\Application::class;
+    protected Application $type;
 }

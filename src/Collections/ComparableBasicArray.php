@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace UdaSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\UdaSDK\DTOs\ComparableBasic> */
-final class ComparableBasicArray extends \TypedArray\TypedArray
+use \TypedArray\TypedCollection;
+use \UdaSDK\DTOs\ComparableBasic;
+
+final class ComparableBasicArray extends TypedCollection
 {
-    protected string $expected_type = \UdaSDK\DTOs\ComparableBasic::class;
+    protected ComparableBasic $type;
 }

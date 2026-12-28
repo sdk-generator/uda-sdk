@@ -1,30 +1,20 @@
 <?php
-
 declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-/**
- * ValidationError
- */
-final class ValidationError extends \SDKGenerator\Runtime\DTO
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+use \UdaSDK\Collections\ValidationError\Loc;
+
+final class ValidationError extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'loc',
-        'msg',
-        'type',
-    ];
+    #[Required]
+    public Loc $loc;
 
-    public \UdaSDK\Collections\ValidationError\LocArray $loc;
+    #[Required]
     public string $msg;
-    public string $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'msg' => is_string($value) ? $this->msg = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required]
+    public string $type;
 }

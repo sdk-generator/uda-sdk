@@ -3,109 +3,117 @@ declare(strict_types=1);
 
 namespace SdkTests;
 
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use GuzzleHttp\Client as Guzzle;
-use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\HandlerStack;
-use GuzzleHttp\Middleware;
-use GuzzleHttp\Psr7\Response;
-use PHPUnit\Framework\TestCase;
-use Psr\Http\Message\RequestInterface;
-use UdaSDK\Api\Backoffice\V1\CreateToken;
-use UdaSDK\Api\Integration\V2\Cadastral\Reference;
-use UdaSDK\Api\Integration\V2\Comparables\Search\Basic as Comparables;
-use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
-use UdaSDK\Configuration;
-use UdaSDK\DTOs\CadastralOutput;
-use UdaSDK\DTOs\ComparableBasic;
-use UdaSDK\DTOs\TokenResponse;
-use UdaSDK\DTOs\ValuationResult;
-use UdaSDK\Params\Query\Api\Integration\V2\Cadastral\Reference\Get as ReferenceParams;
-use UdaSDK\Params\Query\Api\Integration\V2\Comparables\Search\Basic\Get as ComparablesParams;
-use UdaSDK\Params\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationParams;
-use UdaSDK\Enums\PriceBasisEnum;
-use UdaSDK\PulseAPISDK;
+use \GuzzleHttp\Psr7\Response;
+use \PHPUnit\Framework\TestCase;
+use \Psr\Http\Message\RequestInterface;
+use \SDKClient\Authentication\{ApiKey, Authentication, Bearer, Security};
+use \SDKClient\Transport\Transport;
+use \SDKRuntime\Connector;
+use \UdaSDK\Api\Api\Backoffice\V1\CreateTokenApi as CreateToken;
+use \UdaSDK\Api\Api\Integration\V2\Cadastral\ReferenceApi as Reference;
+use \UdaSDK\Api\Api\Integration\V2\Comparables\Search\BasicApi as Comparables;
+use \UdaSDK\Api\Api\Integration\V3\Valuation\SimpleApi as Valuation;
+use \UdaSDK\DTOs\{CadastralOutput, ComparableBasic, TokenResponse, ValuationResult};
+use \UdaSDK\Enums\Api\Integration\V3\Valuation\Simple\Get\QueryPriceBasis;
+use \UdaSDK\Query\Api\Integration\V2\Cadastral\Reference\Get as ReferenceQuery;
+use \UdaSDK\Query\Api\Integration\V2\Comparables\Search\Basic\Get as ComparablesQuery;
+use \UdaSDK\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationQuery;
+use \UdaSDK\UdaSDK;
 
-/** Offline: requests go to a Guzzle mock, so the URL, headers and decoded answers are checked without the live service. */
 final class OperationsTest extends TestCase
 {
-    /** @var list<RequestInterface> */
-    private array $sent = [];
+    private RequestInterface $sent;
 
-    /** @param list<Response> $responses */
-    private function configure(array $responses, array $credentials): void
+    /**
+     * @param array<string, mixed> $body
+     * @param array<string, Authentication> $credentials
+     */
+    private function connector(array $body, array $credentials): Connector
     {
-        $this->sent = [];
-        $stack = HandlerStack::create(new MockHandler($responses));
-        $stack->push(Middleware::mapRequest(function (RequestInterface $request): RequestInterface {
-            $this->sent[] = $request;
-            return $request;
-        }));
-        $configuration = new Configuration();
-        $configuration->httpClient = new Guzzle(['handler' => $stack, 'http_errors' => false]);
-        $configuration->securityCredentials = new SecurityCredentials($credentials);
-        PulseAPISDK::configure($configuration);
-    }
+        $transport = $this->createMock(Transport::class);
+        $transport->expects(self::once())->method('send')->willReturnCallback(
+            function (RequestInterface $request) use ($body): Response {
+                $this->sent = $request;
+                return new Response(200, ['Content-Type' => 'application/json'], json_encode($body, JSON_THROW_ON_ERROR));
+            },
+        );
 
-    private static function json(array $body): Response
-    {
-        return new Response(200, ['Content-Type' => 'application/json'], json_encode($body, JSON_THROW_ON_ERROR));
+        return new Connector(
+            UdaSDK::SERVERS[0]['url'],
+            http_errors: true,
+            transport: $transport,
+            security: new Security($credentials),
+        );
     }
 
     public function testTokenIsRequestedWithConsumerCredentials(): void
     {
-        $this->configure([self::json(['access_token' => 'a', 'refresh_token' => 'r', 'token_type' => 'Bearer', 'expires_in' => 3600])], ['ConsumerId' => 'id-1', 'ConsumerSecret' => 'secret-1']);
-
-        $token = CreateToken::post();
+        $connector = $this->connector(
+            ['access_token' => 'a', 'refresh_token' => 'r', 'token_type' => 'Bearer', 'expires_in' => 3600],
+            [
+                'ConsumerId' => ApiKey::header('x-consumer-id', 'id-1'),
+                'ConsumerSecret' => ApiKey::header('x-consumer-secret', 'secret-1'),
+            ],
+        );
+        $token = CreateToken::post($connector);
 
         self::assertInstanceOf(TokenResponse::class, $token);
         self::assertSame('a', $token->access_token);
         self::assertSame(3600, $token->expires_in);
-        self::assertSame('POST', $this->sent[0]->getMethod());
-        self::assertSame('https://api.urbandataanalytics.com/api/backoffice/v1/create-token', (string) $this->sent[0]->getUri());
-        self::assertSame('id-1', $this->sent[0]->getHeaderLine('x-consumer-id'));
-        self::assertSame('secret-1', $this->sent[0]->getHeaderLine('x-consumer-secret'));
+        self::assertSame('POST', $this->sent->getMethod());
+        self::assertSame('https://api.urbandataanalytics.com/api/backoffice/v1/create-token', (string) $this->sent->getUri());
+        self::assertSame('id-1', $this->sent->getHeaderLine('x-consumer-id'));
+        self::assertSame('secret-1', $this->sent->getHeaderLine('x-consumer-secret'));
     }
 
     public function testValuationSendsQueryAndBearerToken(): void
     {
-        $this->configure([self::json(['method' => 'ECO', 'avm_value' => 250000.5, 'avm_value_pm2' => 2500, 'comparables' => [], 'asset' => (object) [], 'execution_ts' => 1.5, 'version' => '3'])], ['BearerToken' => 'tok']);
+        $connector = $this->connector([
+            'method' => 'ECO', 'avm_value' => 250000.5, 'avm_value_pm2' => 2500,
+            'comparables' => [], 'asset' => (object) [], 'execution_ts' => 1.5, 'version' => '3',
+        ], ['BearerToken' => new Bearer('tok')]);
 
-        $params = new ValuationParams(lat: 40.458202, lon: -3.69779, area: 100, price_basis: PriceBasisEnum::Closing);
-        $valuation = Valuation::get($params);
+        $params = new ValuationQuery([
+            'lat' => 40.458202, 'lon' => -3.69779, 'area' => 100, 'price_basis' => QueryPriceBasis::Closing,
+        ]);
+        $valuation = Valuation::get($params, $connector);
 
         self::assertInstanceOf(ValuationResult::class, $valuation);
         self::assertSame(250000.5, $valuation->avm_value);
-        self::assertSame('Bearer tok', $this->sent[0]->getHeaderLine('Authorization'));
-        parse_str($this->sent[0]->getUri()->getQuery(), $query);
+        self::assertSame('Bearer tok', $this->sent->getHeaderLine('Authorization'));
+        parse_str($this->sent->getUri()->getQuery(), $query);
         ksort($query);
         self::assertSame(['area' => '100', 'lat' => '40.458202', 'lon' => '-3.69779', 'price_basis' => 'closing'], $query);
-        self::assertSame('/api/integration/v3/valuation/simple', $this->sent[0]->getUri()->getPath());
+        self::assertSame('/api/integration/v3/valuation/simple', $this->sent->getUri()->getPath());
     }
 
     public function testCadastralReferenceDecodesNullableFields(): void
     {
-        $this->configure([self::json(['cadastral_reference' => '1687710VK4718F0081FH', 'valuation_sale' => null, 'id_address_' => 12])], ['APIKeyHeader' => 'master-key']);
+        $connector = $this->connector(
+            ['cadastral_reference' => '1687710VK4718F0081FH', 'valuation_sale' => null, 'id_address_' => 12],
+            ['APIKeyHeader' => ApiKey::header('Authorization', 'master-key')],
+        );
 
-        $params = new ReferenceParams(reference: '1687710VK4718F0081FH');
-        $cadastre = Reference::get($params);
+        $params = new ReferenceQuery(['reference' => '1687710VK4718F0081FH']);
+        $cadastre = Reference::get($params, $connector);
 
         self::assertInstanceOf(CadastralOutput::class, $cadastre);
         self::assertSame('1687710VK4718F0081FH', $cadastre->cadastral_reference);
         self::assertNull($cadastre->valuation_sale);
-        self::assertSame('master-key', $this->sent[0]->getHeaderLine('Authorization'));
+        self::assertSame(12, $cadastre->id_address_);
+        self::assertSame('master-key', $this->sent->getHeaderLine('Authorization'));
     }
 
     public function testComparablesAreATypedCollection(): void
     {
-        $this->configure([self::json([
+        $connector = $this->connector([
             'query_params' => (object) [], 'query_asset' => null, 'message' => 'ok', 'code' => 200,
             'pagination' => ['num_results' => 1, 'page_current' => 1, 'total_count' => 1, 'page_count' => 1],
             'results' => [['id' => 'A-1', 'last_price' => 199000, 'n_rooms' => 3, 'location' => ['type' => 'Point', 'coordinates' => [-3.7, 40.4]]]],
-        ])], ['BearerToken' => 'tok']);
+        ], ['BearerToken' => new Bearer('tok')]);
 
-        $params = new ComparablesParams(lat: 40.4, lon: -3.7);
-        $result = Comparables::get($params);
+        $params = new ComparablesQuery(['lat' => 40.4, 'lon' => -3.7]);
+        $result = Comparables::get($params, $connector);
 
         self::assertNotNull($result->results);
         self::assertCount(1, $result->results);

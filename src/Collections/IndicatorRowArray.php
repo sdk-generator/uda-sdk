@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace UdaSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\UdaSDK\DTOs\IndicatorRow> */
-final class IndicatorRowArray extends \TypedArray\TypedArray
+use \TypedArray\TypedCollection;
+use \UdaSDK\DTOs\IndicatorRow;
+
+final class IndicatorRowArray extends TypedCollection
 {
-    protected string $expected_type = \UdaSDK\DTOs\IndicatorRow::class;
+    protected IndicatorRow $type;
 }
