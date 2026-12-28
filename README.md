@@ -11,68 +11,57 @@ Valuations, market indicators, cadastral data, comparables, mortgage pre-approva
 
 > Unofficial. Not affiliated with, endorsed by or supported by uDA Real Estate Data / Accumin Intelligence. See [NOTICE.md](NOTICE.md).
 
-## Runtime 4 preview
-
-See the [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading from a previous preview.
-
-Import [`CadastralOutput`](docs/OPERATIONS.md#dto-imports) from `UdaSDK\DTOs`.
-
-See the [Runtime 4 authenticated cadastral lookup](docs/OPERATIONS.md#runtime-4-preview) for this branch. The rest of this guide describes version 0.6.0 on Runtime 3.
-
-## Why this SDK
-
-- 17 operations of the current Pulse API: valuation v3, indicators, cadastral by reference and advanced, comparables (listings and transactions), mortgage pre-approval, access and refresh tokens, consumer applications, usage and limits.
-- Three ways to authenticate, as uDA documents them: access token (`BearerToken`), consumer id and secret to obtain it, or the master API key (`APIKeyHeader`).
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/uda-pulse-api.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** Requests are models whose fields are checked where you assign them (PHP 8.4 property hooks); answers are models (`ValuationResult`, `CadastralOutput`, `ComparablesResultsBasic`...); lists are typed collections.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts, retries with `Retry-After`, redirect policy, middleware and per-environment servers (PRO and PRE/UAT), all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.7.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/uda-sdk
+composer require "sdk-generator/uda-sdk:^0.7.0"
 ```
 
 ## Quick start
 
-Set `UDA_CONSUMER_ID` and `UDA_CONSUMER_SECRET` in the environment.
+Request an access token with your consumer ID and secret. Keep the token private. This example prints only its lifetime. Set `UDA_CONSUMER_ID` and `UDA_CONSUMER_SECRET` in your environment.
 
 ```php
 <?php
 require __DIR__ . '/vendor/autoload.php';
 
-use SDKGenerator\Runtime\Security\SecurityCredentials;
-use UdaSDK\Api\Backoffice\V1\CreateToken;
-use UdaSDK\Api\Integration\V3\Valuation\Simple as Valuation;
-use UdaSDK\Configuration;
-use UdaSDK\Params\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationParams;
-use UdaSDK\PulseAPISDK;
+use \SDKClient\Authentication\{ApiKey, Security};
+use \SDKRuntime\Connector;
+use \UdaSDK\Api\Api\Backoffice\V1\CreateTokenApi;
 
-// 1. Access token from your consumer id and secret (valid about one hour).
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials([
-    'ConsumerId' => getenv('UDA_CONSUMER_ID') ?: '',
-    'ConsumerSecret' => getenv('UDA_CONSUMER_SECRET') ?: '',
-]);
-PulseAPISDK::configure($configuration);
-$token = CreateToken::post();
+$id = getenv('UDA_CONSUMER_ID') ?: throw new RuntimeException('Set UDA_CONSUMER_ID.');
+$secret = getenv('UDA_CONSUMER_SECRET') ?: throw new RuntimeException('Set UDA_CONSUMER_SECRET.');
+$connector = new Connector(
+    CreateTokenApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security([
+        'ConsumerId' => ApiKey::header('x-consumer-id', $id),
+        'ConsumerSecret' => ApiKey::header('x-consumer-secret', $secret),
+    ]),
+);
 
-// 2. Use it.
-$configuration->securityCredentials = new SecurityCredentials(['BearerToken' => $token->access_token]);
-PulseAPISDK::configure($configuration);
-
-$params = new ValuationParams(address: 'CALLE HUESCA 27, MADRID', area: 100, rooms: 3);
-$valuation = Valuation::get($params);
-
-if (isset($valuation->avm_value)) {
-    echo $valuation->avm_value, " EUR\n";
-}
+$token = CreateTokenApi::post(connector: $connector);
+echo $token->expires_in, " seconds\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md). Use `https://api-pre.urbandataanalytics.com` as `baseUrl` for the PRE/UAT environment; each environment has its own credentials.
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 17 calls and their signatures.
+
+## Upgrading from 0.6.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/uda-sdk/blob/v0.6.0/README.md) covers the earlier release.
+
+- Import resources from `UdaSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\UdaSDK\UdaSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+- Check the [enum imports](docs/OPERATIONS.md#enum-imports) before updating fields with a fixed set of choices.
+
+Use the token returned above for the [authenticated cadastral lookup](docs/OPERATIONS.md#operation-example).
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
@@ -89,30 +78,10 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 | Authorization (applications, keys) | 6 |
 | Usage | 2 |
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - uDA does not publish a single OpenAPI document for this API: the contract was rebuilt from the per-endpoint specifications of its documentation (see NOTICE.md). Some answers are typed from documented examples.
-- Coming from 0.1.x: 0.2.0 replaces every operation (the old ones were deprecated by uDA) and renames the facade `PulseAPIPROSDK` to `PulseAPISDK`; see [CHANGELOG.md](CHANGELOG.md).
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
-- The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 
