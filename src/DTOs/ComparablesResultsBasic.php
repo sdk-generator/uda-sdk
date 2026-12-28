@@ -5,7 +5,7 @@ namespace UdaSDK\DTOs;
 
 use \SDKRuntime\Attributes\{NullableField, Required};
 use \SDKRuntime\Models\DTO;
-use \UdaSDK\Collections\{ComparablesResultsBasicResults, ValueMap};
+use \UdaSDK\Collections\{ComparableBasicArray, ValueMap};
 
 final class ComparablesResultsBasic extends DTO
 {
@@ -24,5 +24,5 @@ final class ComparablesResultsBasic extends DTO
     #[Required, NullableField]
     public ?ValueMap $query_params;
 
-    public ?ComparablesResultsBasicResults $results;
+    public ?ComparableBasicArray $results;
 }

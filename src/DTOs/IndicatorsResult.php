@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace UdaSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \UdaSDK\Collections\{IndicatorsResultResults, Strings, ValueMap};
+use \UdaSDK\Collections\{IndicatorRowArray, Strings, ValueMap};
 
 final class IndicatorsResult extends DTO
 {
@@ -18,5 +18,5 @@ final class IndicatorsResult extends DTO
 
     public ValueMap $query_params;
 
-    public IndicatorsResultResults $results;
+    public IndicatorRowArray $results;
 }

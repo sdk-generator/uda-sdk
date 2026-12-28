@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace UdaSDK\DTOs;
 
 use \SDKRuntime\Models\DTO;
-use \UdaSDK\Collections\MortgagePreApprovalRisks;
+use \UdaSDK\Collections\MortgagePreApproval\Risks;
 use \UdaSDK\DTOs\MortgagePreApproval\{Avm, Cee, Kpis};
 
 final class MortgagePreApproval extends DTO
@@ -15,5 +15,5 @@ final class MortgagePreApproval extends DTO
 
     public Kpis $kpis;
 
-    public MortgagePreApprovalRisks $risks;
+    public Risks $risks;
 }

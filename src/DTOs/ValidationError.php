@@ -5,12 +5,12 @@ namespace UdaSDK\DTOs;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
-use \UdaSDK\Collections\ValidationErrorLoc;
+use \UdaSDK\Collections\ValidationError\Loc;
 
 final class ValidationError extends DTO
 {
     #[Required]
-    public ValidationErrorLoc $loc;
+    public Loc $loc;
 
     #[Required]
     public string $msg;

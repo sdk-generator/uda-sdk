@@ -3,10 +3,9 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-use \SDKRuntime\Attributes\{NullableField, Required, Schema};
+use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"id_address_":{"anyOf":[{"type":"null"},{"allOf":[{"type":["string","integer","null"]}]}]},"id_address_portal":{"anyOf":[{"type":"null"},{"allOf":[{"type":["string","integer","null"]}]}]}}}')]
 final class CadastralOutput extends DTO
 {
     public ?string $address_;
@@ -18,10 +17,8 @@ final class CadastralOutput extends DTO
 
     public ?string $clave_uso;
 
-    #[NullableField]
     public string|int|null $id_address_;
 
-    #[NullableField]
     public string|int|null $id_address_portal;
 
     public ?string $nombre_municipio;

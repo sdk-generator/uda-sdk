@@ -4,11 +4,9 @@ declare(strict_types=1);
 namespace UdaSDK\DTOs;
 
 use \stdClass;
-use \SDKRuntime\Attributes\{NullableField, Schema};
 use \SDKRuntime\Models\DTO;
 use \UdaSDK\Collections\ValueMap;
 
-#[Schema('{"properties":{"id":{"anyOf":[{"type":"null"},{"allOf":[{"type":["string","integer","null"]}]}]}}}')]
 final class ComparableBasic extends DTO
 {
     public ?int $action_id;
@@ -93,7 +91,6 @@ final class ComparableBasic extends DTO
 
     public ?int $has_terrace;
 
-    #[NullableField]
     public string|int|null $id;
 
     public ?int $id_admin0;

@@ -9,19 +9,15 @@ use \Psr\Http\Message\RequestInterface;
 use \SDKClient\Authentication\{ApiKey, Authentication, Bearer, Security};
 use \SDKClient\Transport\Transport;
 use \SDKRuntime\Connector;
-use \UdaSDK\Api\{
-    ApiBackofficeV1CreateTokenApi as CreateToken,
-    ApiIntegrationV2CadastralReferenceApi as Reference,
-    ApiIntegrationV2ComparablesSearchBasicApi as Comparables,
-    ApiIntegrationV3ValuationSimpleApi as Valuation
-};
+use \UdaSDK\Api\Api\Backoffice\V1\CreateTokenApi as CreateToken;
+use \UdaSDK\Api\Api\Integration\V2\Cadastral\ReferenceApi as Reference;
+use \UdaSDK\Api\Api\Integration\V2\Comparables\Search\BasicApi as Comparables;
+use \UdaSDK\Api\Api\Integration\V3\Valuation\SimpleApi as Valuation;
 use \UdaSDK\DTOs\{CadastralOutput, ComparableBasic, TokenResponse, ValuationResult};
 use \UdaSDK\Enums\Api\Integration\V3\Valuation\Simple\Get\QueryPriceBasis;
-use \UdaSDK\Query\{
-    QueryBasicApiIntegrationV2ComparablesSearchBasicGetQuery as ComparablesQuery,
-    ReferenceQuery,
-    ValuationSimpleApiIntegrationV3ValuationSimpleGetQuery as ValuationQuery
-};
+use \UdaSDK\Query\Api\Integration\V2\Cadastral\Reference\Get as ReferenceQuery;
+use \UdaSDK\Query\Api\Integration\V2\Comparables\Search\Basic\Get as ComparablesQuery;
+use \UdaSDK\Query\Api\Integration\V3\Valuation\Simple\Get as ValuationQuery;
 use \UdaSDK\UdaSDK;
 
 final class OperationsTest extends TestCase

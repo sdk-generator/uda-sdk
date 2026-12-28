@@ -3,9 +3,7 @@ declare(strict_types=1);
 
 namespace UdaSDK\DTOs;
 
-use \SDKRuntime\Attributes\AdditionalProperties;
 use \SDKRuntime\Models\DTO;
-use \UdaSDK\Collections\ValueMap;
 
 final class IndicatorRow extends DTO
 {
@@ -40,7 +38,4 @@ final class IndicatorRow extends DTO
     public ?float $output_units;
 
     public string $period_code;
-
-    #[AdditionalProperties]
-    public ValueMap $additionalProperties;
 }
